@@ -1,48 +1,21 @@
-# Last updated: 7/16/2026, 4:38:58 PM
-class Solution(object):
-    def setZeroes(self, matrix):
-        """
-        :type matrix: List[List[int]]
-        :rtype: None Do not return anything, modify matrix in-place instead.
-        """
-        m = len(matrix)       # rows
-        n = len(matrix[0])    # columns
-        
-        first_row_has_zero = False
-        first_col_has_zero = False
-        
-        for i in range(m):
-            if matrix[i][0] == 0:
-                first_col_has_zero = True
-                break
-        
-        for j in range(n):
-            if matrix[0][j] == 0:
-                first_row_has_zero = True
-                break
-
-        for i in range(1, m):
-            for j in range(1, n):
-                if matrix[i][j] == 0:
-                    matrix[i][0] = 0
-                    matrix[0][j] = 0
-        
-        for i in range(1, m):
-            if matrix[i][0] == 0:
-                for j in range(1, n):
-                    matrix[i][j] = 0
-        
-        for j in range(1, n):
-            if matrix[0][j] == 0:
-                for i in range(1, m):
-                    matrix[i][j] = 0
-
-        if first_col_has_zero:
-            for i in range(m):
-                matrix[i][0] = 0
-        
-        if first_row_has_zero:
-            for j in range(n):
-                matrix[0][j] = 0
-
-        return matrix
+# Last updated: 12/29/2026, 6:35:22 PM
+1class Solution:
+2    def setZeroes(self, matrix: list[list[int]]) -> None:
+3        """
+4        Do not return anything, modify matrix in-place instead.
+5        """
+6        zeroinfirstcol = False
+7        for row in range(len(matrix)):
+8            if matrix[row][0] == 0:
+9                zeroinfirstcol = True
+10            for col in range(1, len(matrix[0])):
+11                if matrix[row][col] == 0:
+12                    matrix[row][0] = 0
+13                    matrix[0][col] = 0
+14
+15        for row in range(len(matrix) - 1, -1, -1):
+16            for col in range(len(matrix[0]) -1, 0, -1):
+17                if matrix[row][0] == 0 or matrix[0][col] == 0:
+18                    matrix[row][col] = 0
+19            if zeroinfirstcol:
+20                matrix[row][0]= 0
