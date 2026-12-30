@@ -1,0 +1,10 @@
+# Last updated: 12/30/2026, 8:26:27 PM
+class Solution:
+    def removeDuplicates(self, s: str) -> str:
+        stack = []
+        for ch in s:
+            if stack and ch == stack[-1]:
+                stack.pop()
+            else:
+                stack.append(ch)
+        return "".join(stack)
